@@ -23,7 +23,10 @@
   --jlab-input-border: var(--vscode-input-border, rgba(128, 128, 128, 0.35));
   --jlab-row-hover: var(--vscode-list-hoverBackground, rgba(255, 255, 255, 0.06));
   --jlab-highlight-bg: var(--vscode-editor-findMatchHighlightBackground, rgba(234, 179, 8, 0.32));
+  --jlab-highlight-active-bg: var(--vscode-editor-findMatchBackground, rgba(234, 179, 8, 0.65));
   --jlab-highlight-fg: var(--vscode-editor-foreground, #fef08a);
+  --jlab-jump-row-bg: var(--vscode-editor-rangeHighlightBackground, rgba(56, 189, 248, 0.14));
+  --jlab-jump-row-border: var(--vscode-focusBorder, #38bdf8);
 
   --jlab-menu-bg: var(--vscode-menu-background, #252526);
   --jlab-menu-border: var(--vscode-menu-border, #454545);
@@ -63,7 +66,10 @@ body.vscode-high-contrast-light {
 
   --jlab-row-hover: var(--vscode-list-hoverBackground, rgba(0, 0, 0, 0.05));
   --jlab-highlight-bg: var(--vscode-editor-findMatchHighlightBackground, #fff3b0);
+  --jlab-highlight-active-bg: var(--vscode-editor-findMatchBackground, #facc15);
   --jlab-highlight-fg: var(--vscode-editor-foreground, #111827);
+  --jlab-jump-row-bg: var(--vscode-editor-rangeHighlightBackground, rgba(4, 81, 165, 0.1));
+  --jlab-jump-row-border: var(--vscode-focusBorder, #0451a5);
   --jlab-menu-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
   --jlab-error-code-bg: rgba(0, 0, 0, 0.04);
 }
@@ -131,7 +137,7 @@ body {
   font-weight: 600;
   color: var(--jlab-fg);
   opacity: 0.88;
-  max-width: 220px;
+  max-width: 200px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -149,14 +155,14 @@ body {
   position: relative;
   display: flex;
   align-items: center;
-  flex: 1 1 180px;
-  max-width: 300px;
+  flex: 1 1 200px;
+  max-width: 340px;
 }
 
 .jtl-search-input {
   width: 100%;
   height: 26px;
-  padding: 0 88px 0 9px;
+  padding: 0 124px 0 9px;
   border-radius: 4px;
   border: 1px solid var(--jlab-input-border);
   background-color: var(--jlab-input-bg);
@@ -173,26 +179,45 @@ body {
 
 .jtl-search-meta {
   position: absolute;
-  right: 6px;
+  right: 4px;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   font-size: 11px;
   color: var(--jlab-item-string-color);
 }
 
+.jtl-search-count {
+  padding: 0 3px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.jtl-search-nav-btn,
 .jtl-search-clear {
   border: none;
   background: transparent;
   color: var(--jlab-item-string-color);
   cursor: pointer;
-  padding: 0 3px;
-  font-size: 13px;
+  padding: 0 4px;
+  height: 20px;
+  border-radius: 3px;
+  font-size: 12px;
   line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
+.jtl-search-nav-btn:hover:not(:disabled),
 .jtl-search-clear:hover {
   color: var(--jlab-fg);
+  background-color: var(--jlab-row-hover);
+}
+
+.jtl-search-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 
 .jtl-toolbar-actions {
@@ -238,6 +263,97 @@ body {
   height: 16px;
   background-color: var(--jlab-toolbar-border);
   margin: 0 2px;
+}
+
+/* 外部搜索 / 源码定位条 */
+.jtl-jump-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 14px;
+  background-color: var(--jlab-jump-row-bg);
+  border-bottom: 1px solid var(--jlab-toolbar-border);
+  font-size: 12px;
+  user-select: none;
+}
+
+.jtl-jump-bar-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.jtl-jump-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background-color: var(--jlab-jump-row-border);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.jtl-jump-path-btn {
+  border: none;
+  background: transparent;
+  color: var(--jlab-key-color);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 1px 4px;
+  border-radius: 3px;
+  cursor: pointer;
+  text-align: left;
+  max-width: 420px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jtl-jump-path-btn:hover {
+  background-color: var(--jlab-row-hover);
+  text-decoration: underline;
+}
+
+.jtl-jump-line {
+  color: var(--jlab-item-string-color);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.jtl-jump-keyword {
+  color: var(--jlab-string-color);
+  font-size: 11.5px;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jtl-jump-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.jtl-jump-action-btn {
+  border: 1px solid var(--jlab-btn-border);
+  background-color: var(--jlab-btn-bg);
+  color: var(--jlab-btn-fg);
+  font-family: var(--jlab-font-family);
+  font-size: 11.5px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.jtl-jump-action-btn:hover {
+  background-color: var(--jlab-btn-hover-bg);
 }
 
 /* 语法错误横幅 */
@@ -293,32 +409,112 @@ body {
 /* 树容器与经典树形排版核心样式 */
 .jtl-json-tree-container {
   flex: 1;
-  padding: 8px 14px 36px;
+  padding: 8px 14px 48px;
   background-color: var(--jlab-bg);
   overflow-x: auto;
 }
 
-.jtl-json-tree-container ul {
+.jtl-tree-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 18px;
   font-family: var(--jlab-font-family);
   font-size: var(--jlab-font-size);
   line-height: var(--jlab-line-height);
 }
 
-.jtl-json-tree-container ul li {
+.jtl-tree-root {
+  padding-left: 0;
+}
+
+.jtl-tree-item {
   line-height: var(--jlab-line-height);
 }
 
-/* 关键细节：将外层 label 字体置 0 以隐藏默认冒号 ':'，并恢复内部 .jlab-key 字体大小 */
-.jtl-json-tree-container ul li > label {
-  font-size: 0 !important;
-  line-height: var(--jlab-line-height);
-  margin: 0 !important;
-  padding: 0 !important;
-  text-indent: 0 !important;
-  vertical-align: baseline;
+.jtl-node-row {
+  display: flex;
+  align-items: baseline;
+  padding: 1px 6px 1px 2px;
+  margin-left: -2px;
+  border-radius: 4px;
+  border-left: 2px solid transparent;
+  scroll-margin-top: 96px;
+  transition: background-color 140ms ease, border-color 140ms ease;
 }
 
-.jtl-json-tree-container ul li > label .jlab-key {
+.jtl-node-row.is-search-active {
+  background-color: var(--jlab-jump-row-bg);
+  border-left-color: var(--jlab-jump-row-border);
+}
+
+.jtl-node-row.is-jump-target {
+  background-color: var(--jlab-jump-row-bg);
+  border-left-color: var(--jlab-jump-row-border);
+}
+
+.jtl-node-row.is-jump-target.pulse-0 {
+  animation: jtl-jump-flash-a 1.1s ease-out;
+}
+
+.jtl-node-row.is-jump-target.pulse-1 {
+  animation: jtl-jump-flash-b 1.1s ease-out;
+}
+
+@keyframes jtl-jump-flash-a {
+  0% {
+    background-color: var(--jlab-highlight-active-bg);
+  }
+  100% {
+    background-color: var(--jlab-jump-row-bg);
+  }
+}
+
+@keyframes jtl-jump-flash-b {
+  0% {
+    background-color: var(--jlab-highlight-active-bg);
+  }
+  100% {
+    background-color: var(--jlab-jump-row-bg);
+  }
+}
+
+.jtl-arrow-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 18px;
+  padding: 0;
+  margin-right: 2px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.jtl-arrow-spacer {
+  display: inline-block;
+  width: 18px;
+  flex-shrink: 0;
+}
+
+.jtl-arrow {
+  display: inline-block;
+  font-family: "Segoe UI Symbol", Arial, sans-serif;
+  font-size: 9.5px;
+  line-height: 1;
+  color: var(--jlab-arrow-color);
+  transition: transform 120ms ease;
+  transform: rotateZ(0deg);
+  transform-origin: 45% 50%;
+}
+
+.jtl-arrow.is-expanded {
+  transform: rotateZ(90deg);
+}
+
+.jlab-key {
   font-family: var(--jlab-font-family);
   font-size: var(--jlab-font-size);
   line-height: var(--jlab-line-height);
@@ -328,15 +524,17 @@ body {
   display: inline;
   border-radius: 3px;
   padding: 0 2px;
-  margin-left: -2px;
+  flex-shrink: 0;
+  user-select: text;
   transition: background-color 100ms ease;
 }
 
-.jtl-json-tree-container ul li > label .jlab-key.is-leaf {
+.jlab-key.is-expandable,
+.jlab-key.is-leaf {
   cursor: pointer;
 }
 
-.jtl-json-tree-container ul li > label .jlab-key:hover {
+.jlab-key:hover {
   background-color: var(--jlab-row-hover);
 }
 
@@ -346,8 +544,10 @@ body {
   line-height: var(--jlab-line-height);
   white-space: pre-wrap;
   word-break: break-word;
+  overflow-wrap: anywhere;
   border-radius: 3px;
   cursor: context-menu;
+  user-select: text;
 }
 
 .jlab-value-string {
@@ -373,12 +573,37 @@ body {
   user-select: none;
 }
 
-.jlab-arrow-glyph {
-  display: inline-block;
-  color: var(--jlab-arrow-color);
-  font-size: 11px;
-  line-height: 1;
+.jlab-item-string.is-expandable {
+  cursor: pointer;
+}
+
+/* 大数组 / 大对象分段折叠行 */
+.jtl-chunk-item {
+  list-style: none;
+}
+
+.jtl-chunk-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 6px 1px 2px;
+  margin: 1px 0;
+  border-radius: 3px;
+  cursor: pointer;
+  color: var(--jlab-item-string-color);
+  font-style: italic;
+  font-size: 12.5px;
   user-select: none;
+}
+
+.jtl-chunk-header:hover {
+  background-color: var(--jlab-row-hover);
+  color: var(--jlab-fg);
+}
+
+.jtl-chunk-header.is-expanded {
+  opacity: 0.72;
+  font-size: 11.5px;
 }
 
 .jlab-highlight {
@@ -388,11 +613,17 @@ body {
   padding: 0 1px;
 }
 
+.jlab-highlight.is-active {
+  background-color: var(--jlab-highlight-active-bg);
+  outline: 1px solid var(--jlab-jump-row-border);
+  font-weight: 600;
+}
+
 /* 右键上下文菜单 */
 .jtl-context-menu {
   position: fixed;
   z-index: 1000;
-  min-width: 220px;
+  min-width: 228px;
   max-width: 340px;
   padding: 4px;
   border-radius: 6px;
@@ -411,6 +642,12 @@ body {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.jtl-context-divider {
+  height: 1px;
+  background-color: var(--jlab-toolbar-border);
+  margin: 3px 6px;
 }
 
 .jtl-context-item {

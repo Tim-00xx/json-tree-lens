@@ -50,10 +50,11 @@
 
 ## 核心特性
 
-- **不抢占默认编辑器** — 以可选自定义编辑器（`priority: "option"`）注册，打开 `.json` 仍默认使用 VS Code 内置源码编辑器，仅在需要阅读结构时一键切换。
+- **不抢占默认编辑器** — 以轻量 Webview 预览面板打开，`.json` 文件默认仍使用 VS Code 内置源码编辑器，同时完美兼容原生全局搜索跳转。
+- **全局搜索自动跳转与实时联动** — 点击 VS Code 左侧全局搜索（`Ctrl+Shift+F` / `Cmd+Shift+F`）的任意匹配结果，自动解析精确 JSON 路径、展开所有祖先节点与大数组分段、平滑滚动居中并高亮目标节点与关键词；支持单栏「跟随搜索」自动切回树形视图，也支持「侧边分屏」与源码零闪烁对照同步。
 - **清爽无冒号排版** — 无衬线字体（`13.5px`，行高 `1.65`），键名 / 字符串 / 原始值清晰语法高亮，隐藏默认冒号 `:` 并保留 `8px` 呼吸间距，搭配直观集合统计标签（`[] 3 items`、`{} 4 keys`）。
-- **实时搜索与智能折叠** — 默认展开前 2 层，大数组自动折叠避免卡顿；顶部搜索框支持实时过滤高亮并自动展开匹配分支。
-- **高效复制体验** — 左键点击叶子键名（或 `Alt+点击` 任意键名）即可复制 JSON Path（如 `endpoints[0].path`）；右键任意节点可复制 **JSON Path**、**节点值 (JSON)**、**纯文本（无引号）** 或 **键名**。
+- **增强树内搜索与大数组智能分段** — 树形视图内按 `Ctrl+F` / `Cmd+F` 聚焦搜索框，支持自动展开大数组分段、自动滚动到首个命中项，并用 `Enter` / `Shift+Enter` 或 `↑` / `↓` 在 `1 / N` 匹配项间快速跳转。
+- **高效复制与反向定位源码** — 左键点击叶子键名（或 `Alt+点击` 任意键名）即可复制 JSON Path（如 `endpoints[0].path`）；右键任意节点可复制 **JSON Path**、**节点值 (JSON)**、**纯文本（无引号）**、**键名**，或选择 **在源码中定位**（`Alt+双击`）直接跳回原始 JSON 对应行。
 - **实时同步与语法诊断** — 自动监听文档修改并同步刷新；JSON 语法出错时不白屏，顶部直接显示精确行号、列号、错误原因与定位片段，并可一键跳回源码修复：
 
 <p align="center">
@@ -71,7 +72,7 @@
 1. 前往 [Releases](https://github.com/Tim-00xx/json-tree-lens/releases) 页面下载最新版本的 `.vsix` 安装包。
 2. 通过命令行安装：
    ```bash
-   code --install-extension json-tree-lens-1.0.1.vsix
+   code --install-extension json-tree-lens-1.1.0.vsix
    ```
    或在 VS Code 中打开 **扩展** 侧边栏（`Ctrl+Shift+X`），点击右上角 `...` → **从 VSIX 安装...**。
 
@@ -96,9 +97,12 @@ code --install-extension json-tree-lens-*.vsix
 | 操作 | Windows / Linux | macOS |
 | :--- | :--- | :--- |
 | 切换树形视图 / 源码编辑器 | `Ctrl + Alt + J` | `Cmd + Alt + J` |
+| 在侧边分屏打开树形视图 | `Ctrl + Alt + Shift + J` | `Cmd + Alt + Shift + J` |
+| 树内搜索与上下跳转匹配项 | `Ctrl + F`，`Enter` / `Shift + Enter` | `Cmd + F`，`Enter` / `Shift + Enter` |
 | 从资源管理器直接打开 | 右键 `.json` → **Open Tree View** | 右键 `.json` → **Open Tree View** |
 | 复制叶子节点的 JSON Path | 左键点击键名 | 左键点击键名 |
 | 复制任意节点的 JSON Path | `Alt + 点击` 键名 | `Option + 点击` 键名 |
+| 反向定位到源码对应行 | `Alt + 双击` 或右键 → **在源码中定位** | `Option + 双击` 或右键 → **在源码中定位** |
 | 复制路径 / 值 / 纯文本 / 键名 | 右键点击任意键名或值 | 右键点击任意键名或值 |
 
 > 如需自定义快捷键，可在 VS Code **键盘快捷方式** 中搜索 `JSON Tree Lens`。

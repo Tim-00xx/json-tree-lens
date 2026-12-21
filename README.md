@@ -50,10 +50,11 @@ Inherits your active VS Code color theme automatically (Dark, Light, and High Co
 
 ## Why JSON Tree Lens?
 
-- **Non-intrusive by design** — Registered as an optional custom editor (`priority: "option"`), so VS Code still opens `.json` files in its built-in text editor by default. Switch to the tree view only when you want it.
+- **Non-intrusive by design** — Opens as a lightweight Webview preview panel, so VS Code still opens `.json` files in its built-in text editor by default and global Search navigation works seamlessly.
+- **Global Search auto-jump & live sync** — Click any match in VS Code's built-in Search sidebar (`Ctrl+Shift+F` / `Cmd+Shift+F`) to automatically locate, expand (even deep inside 1,000+ item arrays), scroll to, and highlight the exact JSON node. Supports both single-column **Follow Search** auto-return and zero-flicker **Split View** side-by-side sync.
 - **Readable colon-free layout** — Clean sans-serif typography (`13.5px`, `1.65` line height), distinct syntax coloring for keys / strings / primitives, hidden `:` colons with an `8px` breathing gap, and concise collection badges (`[] 3 items`, `{} 4 keys`).
-- **Fast search & smart folding** — Opens with the first 2 levels expanded and automatically collapses large arrays to keep first paint fast. Real-time search auto-expands matching branches and highlights every hit.
-- **One-click copy workflow** — Click any leaf key (or `Alt`-click any key) to copy its JSON Path (e.g. `endpoints[0].path`). Right-click any node to copy its **JSON Path**, **JSON Value**, **Plain Text (unquoted)**, or **Key Name**.
+- **Fast search navigation & smart chunking** — Press `Ctrl+F` / `Cmd+F` inside the tree view to search keys or values, auto-expand matching branches and large array chunks, and cycle through matches (`1 / N`) with `Enter` / `Shift+Enter` or `↑` / `↓`.
+- **One-click copy & reverse source jump** — Click any leaf key (or `Alt`-click any key) to copy its JSON Path (e.g. `endpoints[0].path`). Right-click any node to copy its **JSON Path**, **JSON Value**, **Plain Text (unquoted)**, **Key Name**, or **Reveal in Source** (`Alt+DoubleClick`) to jump straight to that line in the raw JSON file.
 - **Live sync & inline diagnostics** — Watches document edits in real time. When JSON has a syntax error, it keeps the last valid view intact and surfaces the exact line, column, error reason, and code caret at the top:
 
 <p align="center">
@@ -71,7 +72,7 @@ Inherits your active VS Code color theme automatically (Dark, Light, and High Co
 1. Download the latest `.vsix` package from the [Releases](https://github.com/Tim-00xx/json-tree-lens/releases) page.
 2. Install it via CLI:
    ```bash
-   code --install-extension json-tree-lens-1.0.1.vsix
+   code --install-extension json-tree-lens-1.1.0.vsix
    ```
    Or in VS Code, open the **Extensions** view (`Ctrl+Shift+X`), click `...` in the top-right corner, and choose **Install from VSIX...**.
 
@@ -96,9 +97,12 @@ code --install-extension json-tree-lens-*.vsix
 | Action | Windows / Linux | macOS |
 | :--- | :--- | :--- |
 | Toggle Tree View / Source Editor | `Ctrl + Alt + J` | `Cmd + Alt + J` |
+| Open Tree View to the Side (Split) | `Ctrl + Alt + Shift + J` | `Cmd + Alt + Shift + J` |
+| Focus In-View Search & Cycle Matches | `Ctrl + F`, `Enter` / `Shift + Enter` | `Cmd + F`, `Enter` / `Shift + Enter` |
 | Open from File Explorer | Right-click `.json` → **Open Tree View** | Right-click `.json` → **Open Tree View** |
 | Copy JSON Path (leaf key) | Left-click key | Left-click key |
 | Copy JSON Path (any key) | `Alt + Click` key | `Option + Click` key |
+| Reveal Node in Source Editor | `Alt + Double-click` or Right-click → **Reveal in Source** | `Option + Double-click` or Right-click → **Reveal in Source** |
 | Copy Path / Value / Plain Text / Key | Right-click any key or value | Right-click any key or value |
 
 > To customize the shortcut, open VS Code **Keyboard Shortcuts** and search for `JSON Tree Lens`.

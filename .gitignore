@@ -2,6 +2,7 @@ node_modules/
 dist/
 .vscode-test/
 *.vsix
+*.mp4
 *.log
 .DS_Store
 Thumbs.db
