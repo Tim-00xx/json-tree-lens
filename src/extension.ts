@@ -45,7 +45,8 @@ type WebviewToExtensionMessage =
   | { type: 'openSource' }
   | { type: 'openToSide' }
   | { type: 'setFollowSearch'; enabled: boolean }
-  | { type: 'revealInSource'; path: JsonPathSegment[] };
+  | { type: 'revealInSource'; path: JsonPathSegment[] }
+  | { type: 'revealError'; line: number; column: number };
 
 interface SerializedWebviewState {
   uri?: string;
@@ -593,6 +594,49 @@ class JsonTreePanelManager implements vscode.Disposable {
     }
   }
 
+  private async revealErrorInSource(
+    managed: ManagedTreePanel,
+    line: number,
+    column: number
+  ): Promise<void> {
+    const track = this.getOrCreateTrack(managed.uriKey);
+    track.lastManualSourceActionAt = Date.now();
+
+    if (managed.autoRevealTimer) {
+      clearTimeout(managed.autoRevealTimer);
+      managed.autoRevealTimer = undefined;
+    }
+
+    const document = await vscode.workspace.openTextDocument(managed.uri);
+    const maxLineIndex = Math.max(0, document.lineCount - 1);
+    const safeLine = Number.isFinite(line) ? Math.floor(line) : 1;
+    const lineIndex = Math.min(maxLineIndex, Math.max(0, safeLine - 1));
+    const lineLength =
+      document.lineCount > 0 ? document.lineAt(lineIndex).text.length : 0;
+    const safeColumn = Number.isFinite(column) ? Math.floor(column) : 1;
+    const charIndex = Math.min(lineLength, Math.max(0, safeColumn - 1));
+
+    const errorPos = new vscode.Position(lineIndex, charIndex);
+    const selectionRange = new vscode.Range(errorPos, errorPos);
+
+    const existingSource = this.findVisibleSourceEditor(managed.uriKey);
+    const targetColumn =
+      existingSource?.viewColumn ??
+      managed.panel.viewColumn ??
+      vscode.ViewColumn.Active;
+
+    track.lastManualSourceActionAt = Date.now();
+    const editor = await vscode.window.showTextDocument(document, {
+      viewColumn: targetColumn,
+      preserveFocus: false,
+      preview: false,
+      selection: selectionRange,
+    });
+
+    editor.revealRange(selectionRange, vscode.TextEditorRevealType.InCenter);
+    track.lastSelectionKey = makeSelectionKey(editor.selection);
+  }
+
   private handleTextEditorNavigation(
     editor: vscode.TextEditor,
     trigger: 'selection' | 'activeEditor',
@@ -854,6 +898,10 @@ class JsonTreePanelManager implements vscode.Disposable {
       }
       case 'revealInSource': {
         await this.revealPathInSource(managed, message.path);
+        break;
+      }
+      case 'revealError': {
+        await this.revealErrorInSource(managed, message.line, message.column);
         break;
       }
     }

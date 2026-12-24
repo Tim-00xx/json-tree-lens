@@ -793,6 +793,10 @@ export function App(): React.ReactElement {
     vscodeApi?.postMessage({ type: 'revealInSource', path });
   }, []);
 
+  const handleRevealError = useCallback((line: number, column: number) => {
+    vscodeApi?.postMessage({ type: 'revealError', line, column });
+  }, []);
+
   const handleCopyPath = useCallback(
     (path: JsonPathSegment[]) => {
       copyText(formatJsonPath(path), t.copyJsonPathLabel);
@@ -1068,7 +1072,9 @@ export function App(): React.ReactElement {
             <button
               type="button"
               className="jtl-btn"
-              onClick={handleOpenSource}
+              onClick={() =>
+                handleRevealError(syntaxError.line, syntaxError.column)
+              }
             >
               {t.fixInSource}
             </button>
